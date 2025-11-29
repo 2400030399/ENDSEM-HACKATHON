@@ -1,38 +1,142 @@
-.App {
+/* src/App.css
+   Simple, aesthetic UI theme for Student Performance Portal
+   Paste the whole file and save.
+*/
+
+/* --- Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2b6cb0;    /* primary blue */
+  --accent-2: #27ae60;  /* green */
+  --danger: #e02b2b;
+  --glass: rgba(255,255,255,0.8);
+  --shadow-sm: 0 6px 18px rgba(16,24,40,0.06);
+  --radius: 12px;
+  --soft-radius: 10px;
+}
+
+/* --- Global Reset --- */
+* { box-sizing: border-box; }
+html,body,#root { height:100%; }
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at 30% 20%, #dbeafe, #eff6ff, #ffffff);
+}
+
+
+
+
+/* --- Page container / layout --- */
+.page-container {
+  max-width:1100px;
+  margin: 26px auto;
+  padding: 8px 20px;
+}
+
+/* info-card is the main white card used across pages */
+.info-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(12,18,30,0.03);
+}
+
+/* header */
+.info-card h2 {
+  font-size: 28px;
+  margin: 2px 0 6px 0;
   text-align: center;
+  letter-spacing: -.2px;
+}
+.info-card p { text-align:center; color:var(--muted); margin-top: 8px; }
+
+/* --- Buttons --- */
+.btn {
+  background: transparent;
+  border: 1px solid rgba(12,18,30,0.06);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #111827;
+  transition: all .14s ease;
+  box-shadow: none;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(16,24,40,0.06); }
+.btn:active { transform: translateY(0); }
+
+.btn-blue { background: linear-gradient(180deg,#3b82f6,#2563eb); color:#fff; border: none; }
+.btn-blue:hover { filter:brightness(.98); }
+
+.btn-green { background: linear-gradient(180deg,#34d399,#10b981); color:#fff; border: none; }
+.btn-red { background: linear-gradient(180deg,#ff7b7b,#ef4444); color:#fff; border: none; }
+
+/* disabled look */
+.btn[disabled], .btn.disabled { opacity:.6; pointer-events:none; }
+
+/* small helper */
+.small { font-size:13px; color:var(--muted); }
+
+/* --- KPI cards --- */
+.kpi-row{ display:flex; gap:16px; flex-wrap:wrap; margin-top:20px; }
+.kpi-card {
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border-radius: 12px;
+  padding: 16px;
+  min-width:150px;
+  flex:1 1 170px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(12,18,30,0.03);
+}
+.kpi-title { font-size:13px; color:var(--muted); }
+.kpi-value { font-size:20px; font-weight:700; margin-top:6px; color:#111827; }
+.kpi-sub { font-size:12px; color:#8b93a7; margin-top:8px; }
+
+/* --- Controls / Filters --- */
+.controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:14px; justify-content:center; }
+.controls input[type="file"] { padding:6px; border-radius:8px; background:transparent; }
+.controls input[type="text"], .controls input[type="number"], .controls select, .controls textarea {
+  padding:10px 12px; border-radius:10px; border:1px solid #e6e9ef; min-height:38px;
+  outline:none;
+}
+.controls input::placeholder { color: #9aa0b2; }
+
+/* --- Table --- */
+.table-wrap { margin-top:18px; background:transparent; border-radius:12px; overflow:hidden; }
+.table { width:100%; border-collapse: collapse; background: var(--card); border-radius:8px; box-shadow: none; }
+.table thead th {
+  background: #fbfcff;
+  font-weight:700; text-align:left;
+  padding:12px 14px; color:#111827; border-bottom:1px solid #eef2f6;
+}
+.table tbody td { padding:12px 14px; border-bottom:1px solid #f3f6fa; color:#222; }
+.table tr:hover td { background: linear-gradient(90deg, rgba(59,130,246,0.03), rgba(59,130,246,0.02)); }
+
+/* empty message row */
+.empty-row td { text-align:center; padding: 28px; color:var(--muted); }
+
+/* responsive adjustments */
+@media (max-width:980px){
+  .main-grid { grid-template-columns: 1fr; }
+  .kpi-row { gap:12px; }
+  .page-container { padding: 12px; }
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* chart container tweak */
+.chart-box { background:var(--card); padding:12px; border-radius:10px; box-shadow: var(--shadow-sm); border:1px solid rgba(12,18,30,0.03); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* feedback list */
+.feedback-list { list-style:none; padding:0; margin:8px 0 0 0; display:block; }
+.feedback-item { background:#fbfbff; padding:12px; border-radius:8px; border:1px solid #eef2f8; margin-bottom:8px; color:#111827; }
+.feedback-meta { font-size:12px; color:#667085; margin-top:6px; }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* subtle utilities */
+.center { text-align:center; }
+.bold { font-weight:700; }
+.muted { color:var(--muted); font-size:13px; }
